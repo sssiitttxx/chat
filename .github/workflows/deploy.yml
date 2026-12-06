@@ -15,10 +15,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./frontend # Указываем, что работаем в папке frontend
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,7 +36,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './frontend/dist' # Путь к собранному фронтенду
+          path: './dist' # Просто ./dist, так как мы уже в корне фронтенда
 
       - name: Deploy to GitHub Pages
         id: deployment
