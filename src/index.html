@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket Chat</title>
+</head>
+<body>
+  <div id="root">
+    <div class="container">
+      <h1 class="chat__header">Чат</h1>
+      
+      <!-- Контейнер чата -->
+      <div class="chat__container" id="chat-container" style="display: none;">
+        
+        <!-- Левая часть: сообщения и ввод -->
+        <div class="chat__area">
+          <div class="chat__messages-container" id="messages"></div>
+          
+          <div class="chat__messages-input">
+            <form class="form" id="message-form">
+              <div class="form__group">
+                <input class="form__input" type="text" id="message-input" placeholder="Type your message here" required autocomplete="off">
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Правая часть: список пользователей -->
+        <div class="chat__userlist" id="user-list"></div>
+        
+      </div>
+    </div>
+
+    <!-- Модалка входа (класс active делает её видимой) -->
+    <div class="modal__form active" id="modal">
+      <div class="modal__background"></div>
+      <div class="modal__content">
+        <div class="modal__header">Выберите псевдоним</div>
+        <div class="modal__body">
+          <form id="login-form">
+            <div class="form__group">
+              <input class="form__input" type="text" id="nickname" placeholder="Введите ваш ник" required autocomplete="off">
+            </div>
+            <div class="form__hint hidden" id="login-error"></div>
+          </form>
+        </div>
+        <div class="modal__footer">
+          <div class="modal__ok" id="btn-login">Продолжить</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
