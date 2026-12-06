@@ -1,12 +1,12 @@
 import Entity from "./Entity";
-import createRequest from "./createRequest";
 
 export default class ChatAPI extends Entity {
-  constructor(url = "https://chat-ht8w.onrender.com") {
+  constructor(url = "http://localhost:3000") {
     super();
     this.httpUrl = url;
     this.wsUrl = url.replace("http", "ws");
     this.ws = null;
+    this.user = null;
     this.onMessage = null;
     this.onUsers = null;
     this.onLogin = null;
@@ -15,6 +15,7 @@ export default class ChatAPI extends Entity {
 
   connect() {
     this.ws = new WebSocket(this.wsUrl);
+
     this.ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
 
@@ -34,21 +35,20 @@ export default class ChatAPI extends Entity {
         body: JSON.stringify({ name }),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        const errorData = await response.json();
-        if (this.onError) this.onError(errorData.message || "Этот ник занят");
+        if (this.onError) this.onError(data.message);
         return;
       }
 
-      const data = await response.json();
       if (data.status === "ok") {
         this.user = data.user;
         this.connect();
-        if(this.onLogin) this.onLogin(this.user);
-        return this.user;
+        if (this.onLogin) this.onLogin(this.user);
       }
     } catch (e) {
-      if (this.onError) this.onError("Ошибка соединения с сервером");
+      if (this.onError) this.onError("Сервер не отвечает");
     }
   }
 
@@ -58,7 +58,7 @@ export default class ChatAPI extends Entity {
   }
 
   exit() {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN && this.user) {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ type: "exit", user: this.user }));
     }
   }
